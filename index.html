@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños <33</title>
+    <!-- Fuentes bonitas desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           ESTILOS GENERALES Y TEMA PASTEL
+           ========================================== */
+        :root {
+            --bg-color: #fff0f5;
+            --card-bg: #ffffff;
+            --primary: #ff7b9c;
+            --primary-hover: #ff527b;
+            --text-color: #4a4a4a;
+            --accent-yellow: #fff3a0;
+            --accent-blue: #d4f0f0;
+            --accent-purple: #e8dff5;
+            --shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 90px; /* Espacio para el menú inferior */
+        }
+
+        /* BANNER Y MENÚ SUPERIOR/INFERIOR */
+        header {
+            text-align: center;
+            padding: 25px 15px 10px;
+            background: linear-gradient(180deg, #ffe3ec 0%, var(--bg-color) 100%);
+        }
+
+        header h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.8rem;
+            color: var(--primary);
+        }
+
+        /* NAVEGACIÓN POR PESTAÑAS */
+        .nav-tabs {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #777;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 123, 156, 0.4);
+        }
+
+        /* REPRODUCTOR DE MÚSICA FLOTANTE */
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn.playing {
+            background: var(--primary);
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* CONTENEDOR DE CONTENIDO SECCIONES */
+        .section-content {
+            display: none;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           1. CARTA DE CUMPLEAÑOS
+           ========================================== */
+        .letter-card {
+            background: #fffdf9;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid #f0e6df;
+            position: relative;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(-45deg, #ff7b9c, #ff7b9c 10px, #ffffff 10px, #ffffff 20px, #7bc5ff 20px, #7bc5ff 30px);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .letter-title {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .letter-body {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .letter-body p {
+            margin-bottom: 15px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           2. MINIS NOTITAS (POST-ITS)
+           ========================================== */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .postit {
+            padding: 20px 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .postit:nth-child(1) { background-color: var(--accent-yellow); transform: rotate(-2deg); }
+        .postit:nth-child(2) { background-color: #ffd1dc; transform: rotate(3deg); }
+        .postit:nth-child(3) { background-color: var(--accent-blue); transform: rotate(-1deg); }
+        .postit:nth-child(4) { background-color: var(--accent-purple); transform: rotate(2deg); }
+        .postit:nth-child(5) { background-color: #d1ffd7; transform: rotate(-3deg); }
+        .postit:nth-child(6) { background-color: #ffe4c4; transform: rotate(1deg); }
+
+        .postit:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .postit::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 2px;
+        }
+
+        /* ==========================================
+           3. GALERÍA DE FOTOS (POLAROID)
+           ========================================== */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(2deg); }
+        .polaroid:nth-child(even) { transform: rotate(-2deg); }
+
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 10px;
+        }
+
+        .polaroid p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* MODAL / AMPLIAR FOTO */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE MÚSICA -->
+    <button class="music-btn" id="musicToggle" title="Reproducir/Pausar música">🎵</button>
+    
+    <!-- ARCHIVO DE MÚSICA LOCAL -->
+    <audio id="miMusica" loop>
+        <!-- Cambia 'cancion.mp3' si tu archivo tiene otro nombre -->
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1><3333</h1>
+    </header>
+
+    <!-- ==========================================
+         SECCIÓN 1: CARTA
+         ========================================== -->
+    <section id="carta" class="section-content active">
+        <div class="letter-card">
+            <h2 class="letter-title">¡Feliz Cumpleaños dayki!</h2>
+            <div class="letter-body">
+                <!-- MODIFICA TUS MENSAJES AQUÍ -->
+                <p>FELIZ CUMPLEAÑOS !!!</p>
+                
+                <p>Feliz cumpleaños
+Hoy quiero tomarme un momento para desearte un cumpleaños muy feliz y recordarte lo valiosa que eres para mí. Desde que estás presente en mi vida, siempre me has tratado de la mejor manera, con un cariño y una forma de ser que se sienten auténticos y que agradezco de corazón. A veces las cosas no se dan como uno quiere, y aunque no podamos estar juntos, lo que compartimos cuando nos vemos, el querer que nos tenemos y esos momentos tan cercanos siguen ahí, reales y especiales, y para mí significan muchísimo.
+Más allá de todo, me encanta admirar quién eres, amor. Tienes un pelo precioso, unos ojos de los más hermosos que he visto nunca, una cara inolvidable y una actitud única que no se parece a la de nadie más. Eres simplemente tú, y eso es lo que te hace tan especial. En tu día solo quiero desearte paz, alegría, salud y que la vida te siga regalando cosas buenas, porque te lo mereces. Gracias por ser como eres y por cada instante compartido. Te deseo un gran camino con Dios y que te siga llenando de bendiciones.
+</p>
+                
+                <p>¡Feliz cumpleaños!</p>
+                
+                <p class="letter-signature">Con mucho cariño,<br><strong>[Enmanuel]</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN 2: MINIS NOTITAS
+         ========================================== -->
+    <section id="notitas" class="section-content">
+        <div class="notes-grid">
+            <!-- PUEDES CAMBIAR EL TEXTO DE CADA NOTA AQUÍ -->
+            <div class="postit">me emociona más tu cumpleaños que el mío, y desde ahí entendí el inmenso amor que te tengo y lo mucho que daría por verte feliz.</div>
+            <div class="postit">En este dia tan especial quiero deciarte un feliz cumpleaños. Que todos los sueños y metas u anhelos que tegas lo puedas lograr. TE AMO MUCHO
+MI NIÑA</div>
+            <div class="postit">Hoy celebro el día en que nació mi persona favorita, mi bendición más bonita y uno de los regalos más grandes que Dios me ha dado.</div>
+            <div class="postit">Estas pocas líneas solo para que te reciban esta noche, para decirte que un día sin ti es un día que no se acaba nunca, una ciudad sin jardines, una tierra sin cielo... para decirte también que nada nos separará nunca en este mundo, anudados el uno al otro.</div>
+            <div class="postit">Espero que recuerdes este día durante el resto de tu vida, diviértete como una niña y disfruta como una reina</div>
+            <div class="postit">Te amo.Y no con una palabra bonita que se lanza al viento, si no como una promesa. Una promesa de seguir eligiéndote, incluso cuando el mundo sea incierto.</div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECCIÓN 3: FOTOS
+         ========================================== -->
+    <section id="fotos" class="section-content">
+        <div class="photos-grid">
+            
+            <!-- FOTO 1 -->
+            <div class="polaroid" onclick="abrirModal(this)">
+                <!-- Cambia 'foto1.jpg' por el nombre de tu foto local -->
+                <img src="F1.jpg" alt="F1" onerror="this.src='https://via.placeholder.com/300x300/ffb6c1/ffffff?text=Tu+Foto+1'">
+                <p>:D</p>
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="polaroid" onclick="abrirModal(this)">
+                <!-- Cambia 'foto2.jpg' por el nombre de tu foto local -->
+                <img src="F2.jpg" alt="F2" onerror="this.src='https://via.placeholder.com/300x300/ffd1dc/ffffff?text=Tu+Foto+2'">
+                <p><3</p>
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="polaroid" onclick="abrirModal(this)">
+                <!-- Cambia 'foto3.jpg' por el nombre de tu foto local -->
+                <img src="F3.jpg" alt="F3" onerror="this.src='https://via.placeholder.com/300x300/e8dff5/ffffff?text=Tu+Foto+3'">
+                <p>:)</p>
+            </div>
+
+            <!-- FOTO 4 -->
+            <div class="polaroid" onclick="abrirModal(this)">
+                <!-- Cambia 'foto4.jpg' por el nombre de tu foto local -->
+                <img src="F4.jpg" alt="F4" onerror="this.src='https://via.placeholder.com/300x300/d4f0f0/ffffff?text=Tu+Foto+4'">
+                <p>:3</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PESTAÑAS NAVEGACIÓN -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="cambiarSeccion('carta', this)">Carta ✉️</button>
+        <button class="tab-btn" onclick="cambiarSeccion('notitas', this)">Notas 📝</button>
+        <button class="tab-btn" onclick="cambiarSeccion('fotos', this)">Fotos 🖼️</button>
+    </nav>
+
+    <!-- MODAL PARA VER FOTO GRANDE -->
+    <div class="modal" id="modalFoto" onclick="cerrarModal()">
+        <span class="close-modal">&times;</span>
+        <img id="imagenModal" src="" alt="Imagen ampliada">
+    </div>
+
+    <!-- ==========================================
+         CÓDIGO JAVASCRIPT (LÓGICA E INTERACCIÓN)
+         ========================================== -->
+    <script>
+        // 1. CAMBIAR ENTRE PESTAÑAS (Carta, Notas, Fotos)
+        function cambiarSeccion(idSeccion, boton) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+            // Quitar clase activa a todos los botones
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // Mostrar la sección seleccionada y activar el botón
+            document.getElementById(idSeccion).classList.add('active');
+            boton.classList.add('active');
+        }
+
+        // 2. REPRODUCTOR DE MÚSICA
+        const botonMusica = document.getElementById('musicToggle');
+        const miMusica = document.getElementById('miMusica');
+        let sonando = false;
+
+        botonMusica.addEventListener('click', () => {
+            if (!sonando) {
+                miMusica.play().then(() => {
+                    botonMusica.classList.add('playing');
+                    sonando = true;
+                }).catch(err => {
+                    alert("Asegúrate de tener un archivo 'cancion.mp3' en la misma carpeta.");
+                });
+            } else {
+                miMusica.pause();
+                botonMusica.classList.remove('playing');
+                sonando = false;
+            }
+        });
+
+        // 3. AMPLIAR FOTOS AL HACER CLIC
+        function abrirModal(elementoPolaroid) {
+            const modal = document.getElementById('modalFoto');
+            const imgModal = document.getElementById('imagenModal');
+            const imgOriginal = elementoPolaroid.querySelector('img');
+
+            imgModal.src = imgOriginal.src;
+            modal.style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalFoto').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
